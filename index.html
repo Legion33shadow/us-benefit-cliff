@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>US Welfare Cliff Calculator 2026 — Does a Raise Actually Help?</title>
-<meta name="description" content="Calculate if earning more money actually helps you in the US 2026 — SNAP, Medicaid, EITC benefit cliffs visualized. The result will shock you."/>
-<meta name="keywords" content="welfare cliff calculator usa, snap benefit cliff 2026, medicaid income limit calculator, eitc phase out calculator, does earning more hurt benefits"/>
-<meta name="robots" content="index,follow"/>
+<title>US Welfare Cliff Estimator — Temporarily Unavailable</title>
+<meta name="description" content="Estimator temporarily unavailable pending verification. Use official SNAP information and local state resources."/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<meta name="robots" content="noindex,follow"/>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--blue:#2563eb;--dark:#1e293b;--light:#f8fafc;--green:#16a34a;
@@ -89,173 +89,19 @@ header p{opacity:.8;font-size:.95rem;max-width:640px;margin:0 auto}
 @media print{.no-print{display:none!important}.card{box-shadow:none}}
 </style>
 
-<!-- LEGION v28 SEO -->
-<script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "WebApplication", "name": "US Benefit Cliff 2026", "url": "https://Legion33shadow.github.io/us-benefit-cliff/", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "description": "Free US Benefit Cliff 2026 — accurate 2026 data", "inLanguage": "en", "keywords": "us benefit cliff 2026, medicaid income limit, eitc phase out calculator", "dateModified": "2026-04-28"}
-{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What income level triggers the SNAP cliff?", "acceptedAnswer": {"@type": "Answer", "text": "SNAP phases out when gross income exceeds 130% of the Federal Poverty Level. For a family of 3 in 2026 that is approximately 30 000$ per year."}}, {"@type": "Question", "name": "Does having a job always pay more than benefits?", "acceptedAnswer": {"@type": "Answer", "text": "Not always. The welfare cliff means there are income bands where earning more leaves you worse off net. This calculator shows your exact crossover points."}}, {"@type": "Question", "name": "What is EITC and how does it phase out?", "acceptedAnswer": {"@type": "Answer", "text": "Earned Income Tax Credit peaks around 15 000 to 25 000$ per year then decreases. For a family with 2 children the maximum is approximately 6 600$ which phases out completely around 53 000$."}}]}
-{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "BehavioralOS", "item": "https://Legion33shadow.github.io/"}, {"@type": "ListItem", "position": 2, "name": "US Benefit Cliff 2026", "item": "https://Legion33shadow.github.io/us-benefit-cliff/"}]}
-</script>
-<meta property="og:image" content="https://og-image.vercel.app/US%20Benefit%20Cliff%202026.png?theme=dark&md=1&fontSize=75px">
 </head>
 <body>
 <header>
-  <h1>🇺🇸 US Welfare Cliff Calculator 2026</h1>
-  <p>Does earning $5,000 more actually help you — or destroy your benefits?</p>
+  <h1>🇺🇸 US Welfare Cliff Estimator</h1>
+  <p>Temporarily unavailable pending verification</p>
 </header>
-<div class="container">
-<div class="ad-slot no-print"><script><\/script></div>
-<div class="card">
-  <h2>👨‍👩‍👧 Your Household</h2>
-  <div class="grid2">
-    <div class="field"><label>Annual gross income ($)</label><input type="number" id="income" value="28000" oninput="calcUS()"/></div>
-    <div class="field"><label>Children in household</label><input type="number" id="children" value="2" min="0" oninput="calcUS()"/></div>
+<main class="container">
+  <div class="card" role="status" aria-live="polite">
+    <h2>Estimator temporarily unavailable</h2>
+    <p style="line-height:1.75">We have suspended this estimator while reviewing its calculation model. Do not rely on any previously generated benefit amounts or eligibility conclusions. No personal information is requested or submitted here.</p>
+    <p style="margin-top:16px;line-height:1.75">For SNAP application information or eligibility questions, use the official USDA directory and contact your local SNAP office.</p>
+    <p style="margin-top:16px;line-height:1.75"><a href="https://www.fns.usda.gov/snap/state-directory" rel="noopener noreferrer">USDA SNAP State Directory of Resources</a></p>
   </div>
-  <div class="grid2">
-    <div class="field"><label>Receiving SNAP?</label>
-      <select id="snap" onchange="calcUS()">
-        <option value="yes">Yes</option><option value="no">No</option>
-      </select>
-    </div>
-    <div class="field"><label>On Medicaid?</label>
-      <select id="medicaid" onchange="calcUS()">
-        <option value="yes">Yes</option><option value="no">No</option>
-      </select>
-    </div>
-  </div>
-  <div class="field"><label>State (expansion state?)</label>
-    <select id="state" onchange="calcUS()">
-      <option value="exp">Expansion state (CA, NY, TX...)</option>
-      <option value="non">Non-expansion state</option>
-    </select>
-  </div>
-  <button class="btn" onclick="calcUS()">⚡ Detect the Cliff</button>
-</div>
-<div class="card">
-  <h2>📊 Your Real Financial Picture</h2>
-  <div class="result-row"><span class="res-label">🍎 SNAP benefit / year</span><span class="res-value" id="res_snap">—</span></div>
-  <div class="result-row"><span class="res-label">🏥 Medicaid est. value</span><span class="res-value" id="res_medicaid">—</span></div>
-  <div class="result-row"><span class="res-label">💰 EITC credit</span><span class="res-value" id="res_eitc">—</span></div>
-  <div class="result-row"><span class="res-label">📊 Real net (income+benefits−taxes)</span><span class="res-value" id="res_net">—</span></div>
-  <div class="result-row"><span class="res-label">🚨 Cliff impact</span><span class="res-value" id="res_cliff">—</span></div>
-  <div id="shock_us" class="shock"></div>
-  <div class="affiliate-box" id="aff_box"><h3>💡 Based on your results — tools that can help:</h3><div class="aff-links"><a class="aff-link" href="https://taxfix.de" target="_blank" rel="noopener sponsored">🧾 Taxfix — File taxes online — Easy tax return</a><a class="aff-link" href="https://wundertax.de" target="_blank" rel="noopener sponsored">📊 Wundertax — German taxes — Optimized returns</a><a class="aff-link" href="https://boldin.com" target="_blank" rel="noopener sponsored">📈 Boldin — Financial planning — Retirement calc</a></div></div>
-  <div class="share-bar no-print"><button class="btn-sm btn-share" onclick="shareReddit()">🔴 Share on Reddit</button><button class="btn-sm btn-twitter" onclick="shareTwitter()">𝕏 Share on X</button><button class="btn-sm btn-pdf" onclick="exportPDF()">📄 Export PDF</button></div>
-  <div class="capture-box no-print" id="capture_section"><h3>📧 Save your result + get updates when rules change</h3><p style="font-size:.82rem;color:#4338ca;margin-bottom:10px">Get notified when SNAP/Medicaid thresholds update (they change annually).</p><form class="capture-form" onsubmit="submitEmail(event)"><input type="email" id="cap_email" placeholder="your@email.com" required/><button type="submit" class="btn-sm btn-email">Save free ↗</button></form><p id="cap_thanks" style="display:none;color:#16a34a;font-size:.85rem;margin-top:8px">✅ Saved! You'll be notified when us-benefit-cliff rules change.</p></div>
-  <div class="tunnel-bar no-print"><p>🔗 Explore more friction calculators:</p><div class="tunnel-links"><a class="tunnel-link" href="https://Legion33shadow.github.io/nebenjob-rechner-de/" target="_blank">🇩🇪 Nebenjob Rechner</a><a class="tunnel-link" href="https://Legion33shadow.github.io/csn-inkomst-kalkylator-se/" target="_blank">🇸🇪 CSN Kalkylator</a><a class="tunnel-link" href="https://Legion33shadow.github.io/real-hourly-rate/" target="_blank">🌍 Real Hourly Rate</a><a class="tunnel-link" href="https://Legion33shadow.github.io/portugal-nhr-calculator/" target="_blank">🇵🇹 Portugal NHR</a><a class="tunnel-link" href="https://Legion33shadow.github.io/huurtoeslag-calculator-nl/" target="_blank">🇳🇱 Huurtoeslag NL</a></div></div>
-</div>
-<div class="ad-slot no-print"><script><\/script></div>
-<div class="meta-footer">Updated 2026 · LEGION v24 · Estimates only — consult benefits.gov for exact figures · <a href="sitemap.xml">sitemap</a></div>
-</div>
-<script>
-
-function exportPDF(){
-  document.querySelector('.share-bar').style.display='none';
-  document.querySelector('.capture-box').style.display='none';
-  window.print();
-  setTimeout(()=>{
-    document.querySelector('.share-bar').style.display='flex';
-    document.querySelector('.capture-box').style.display='block';
-  },1000);
-}
-function shareReddit(){
-  const txt = encodeURIComponent('US Welfare Cliff: I showed that earning $5k MORE would leave this family $'+Math.abs(cliffLoss)+' worse off');
-  const url = encodeURIComponent(window.location.href);
-  window.open('https://www.reddit.com/submit?title='+txt+'&url='+url,'_blank');
-}
-function shareTwitter(){
-  const txt = encodeURIComponent('US Welfare Cliff: I showed that earning $5k MORE would leave this family $'+Math.abs(cliffLoss)+' worse off'+' '+window.location.href);
-  window.open('https://twitter.com/intent/tweet?text='+txt,'_blank');
-}
-function submitEmail(e){
-  e.preventDefault();
-  const email = document.getElementById('cap_email').value;
-  if(!email) return;
-  const form  = new FormData();
-  form.append('email', email);
-  form.append('source', 'us-benefit-cliff');
-  form.append('result', cliffLoss || 'N/A');
-  fetch('https://formspree.io/f/xpwzpwzp',{
-    method:'POST', body:form,
-    headers:{'Accept':'application/json'}
-  }).then(()=>{
-    document.getElementById('cap_email').value='';
-    document.getElementById('cap_thanks').style.display='block';
-  }).catch(()=>{});
-  return false;
-}
-
-
-var cliffLoss = 0;
-function calcUS(){
-  const state   = document.getElementById('state').value;
-  const income  = parseFloat(document.getElementById('income').value)||0;
-  const children= parseInt(document.getElementById('children').value)||0;
-  const snap    = document.getElementById('snap').value==='yes';
-  const medicaid= document.getElementById('medicaid').value==='yes';
-  // SNAP : gross limit = 130% FPL, net 100% FPL
-  // FPL 2026 (approx): 15000 + 5500*n
-  const FPL    = 15000 + 5500*children;
-  const snapGrossLimit = FPL*1.30;
-  const snapBenefit = income < snapGrossLimit
-    ? Math.max(0, Math.round(FPL*0.30 - income*0.30/12)*12)
-    : 0;
-  // Medicaid : below 138% FPL in expansion states
-  const medicaidLimit  = FPL*1.38;
-  const medicaidValue  = medicaid && income < medicaidLimit ? 6000*children + 5000 : 0;
-  // EITC simplified
-  const eitcMax  = children===0?600:children===1?3900:children===2?6600:7430;
-  const eitcRate = children===0?0.07:0.34;
-  const eitcPhase= income < 15000 ? income*eitcRate
-                 : income < 25000 ? eitcMax
-                 : Math.max(0, eitcMax-(income-25000)*0.16);
-  // Federal income tax (simplified, standard deduction 14600)
-  const taxable = Math.max(0, income-14600);
-  let fedTax = taxable <= 11600 ? taxable*0.10
-             : 1160 + (taxable-11600)*0.12;
-  const FICA    = income*0.0765;
-  const totalBenefits = snapBenefit + medicaidValue + eitcPhase;
-  const totalDeductions = fedTax + FICA;
-  const realNet = income - totalDeductions + totalBenefits;
-  // Cliff scenario : +5000 income
-  const inc2   = income + 5000;
-  const snap2  = inc2 < snapGrossLimit ? Math.max(0,Math.round(FPL*0.30-inc2*0.30/12)*12) : 0;
-  const med2   = medicaid && inc2 < medicaidLimit ? medicaidValue : 0;
-  const eitc2  = inc2 < 15000 ? inc2*eitcRate
-               : inc2 < 25000 ? eitcMax
-               : Math.max(0, eitcMax-(inc2-25000)*0.16);
-  const tax2   = Math.max(0,inc2-14600);
-  let fedTax2  = tax2 <= 11600 ? tax2*0.10 : 1160+(tax2-11600)*0.12;
-  const fica2  = inc2*0.0765;
-  const realNet2 = inc2 - fedTax2 - fica2 + snap2 + med2 + eitc2;
-  cliffLoss = Math.round(realNet2 - realNet);
-  document.getElementById('res_snap').textContent    = snapBenefit>0?snapBenefit.toLocaleString()+'$/yr':'Not eligible';
-  document.getElementById('res_medicaid').textContent= medicaidValue>0?'~'+medicaidValue.toLocaleString()+'$/yr value':'Not eligible';
-  document.getElementById('res_eitc').textContent    = eitcPhase.toFixed(0)+'$';
-  document.getElementById('res_net').textContent     = realNet.toFixed(0)+'$ real net';
-  document.getElementById('res_cliff').textContent   = (cliffLoss>=0?'+':'')+cliffLoss+'$ if you earn +5000$ more';
-  const shock = document.getElementById('shock_us');
-  shock.style.display='block';
-  shock.className='shock '+(cliffLoss<0?'shock-red':cliffLoss<500?'shock-orange':'shock-green');
-  if(cliffLoss < 0){
-    shock.innerHTML = '🚨 WELFARE CLIFF DETECTED: earning $5,000 MORE would leave you <strong>$'+Math.abs(cliffLoss)+' WORSE OFF</strong> due to lost benefits';
-  } else {
-    shock.innerHTML = '✅ No cliff detected at this income level — you gain $'+cliffLoss+' net from a $5k raise';
-  }
-  document.getElementById('aff_box').style.display='block';
-  document.getElementById('capture_section').style.display='block';
-}
-
-window.onload = calcUS;
-</script>
-<!-- LEGION-SOURCES-START -->
-<section id="official-sources" style="font-size:.85em;border-top:1px solid #ccc;margin-top:2em;padding:1em 0;color:#444">
-  <h2 style="font-size:1em">Official sources & verification</h2>
-  <p>Legal basis: <strong>Federal TANF / SNAP Phase-Out Rules</strong> (2026).</p>
-  <ul>
-      <li><a href="https://aspe.hhs.gov/topics/poverty-economic-mobility/poverty-guidelines" rel="noopener noreferrer">https://aspe.hhs.gov/topics/poverty-economic-mobility/poverty-guidelines</a></li>
-      <li><a href="https://www.fns.usda.gov/snap" rel="noopener noreferrer">https://www.fns.usda.gov/snap</a></li>
-  </ul>
-  <p>Parameters verified 2026-09-27 · machine-readable: <a href="params.json">params.json</a> · signed registry: <a href="https://api.legion-api.com/thresholds">legion-api.com/thresholds</a></p>
-</section>
-<!-- LEGION-SOURCES-END -->
+  <div class="meta-footer">LEGION · No eligibility or benefit amount calculated by this page.</div>
+</main>
 </body></html>
